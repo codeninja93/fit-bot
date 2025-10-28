@@ -1,4 +1,8 @@
+'use client'
+
 import { Moon, Sun } from 'lucide-react'
+import { useEffect, useState } from 'react'
+
 import { useTheme } from '@/components/theme-provider'
 
 import { Button } from '@/components/ui/button'
@@ -6,7 +10,14 @@ import { cn } from '@/lib/utils'
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme()
-  const isDark = theme === 'dark'
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const isDark = mounted ? theme === 'dark' : false
+  const ariaLabel = mounted ? `Switch to ${isDark ? 'light' : 'dark'} theme` : 'Toggle theme'
 
   return (
     <Button
@@ -14,7 +25,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="icon"
       className="relative"
-      aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+      aria-label={ariaLabel}
       onClick={toggleTheme}
     >
       <Sun

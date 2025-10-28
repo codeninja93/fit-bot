@@ -1,5 +1,6 @@
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 
+import { AuthProvider } from '../components/auth-provider'
 import { BottomNav } from '../components/bottom-nav'
 import { ThemeProvider, themeStorageKey } from '../components/theme-provider'
 import ConvexProvider from '../integrations/convex/provider'
@@ -73,12 +74,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body className="min-h-screen bg-background text-foreground">
         <ThemeProvider>
-          <ConvexProvider>
-            <div className="flex min-h-screen flex-col pb-24">
-              <main className="flex-1">{children}</main>
-            </div>
-            <BottomNav />
-          </ConvexProvider>
+          <AuthProvider>
+            <ConvexProvider>
+              <div className="flex min-h-screen flex-col pb-24">
+                <main className="flex-1">{children}</main>
+              </div>
+              <BottomNav />
+            </ConvexProvider>
+          </AuthProvider>
         </ThemeProvider>
         <Scripts />
       </body>
